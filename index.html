@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>شاهين</title>
+
+<!-- خطوط -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;700;900&family=Tajawal:wght@300;700;900&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="st.css">
+</head>
+<body>
+
+<!-- تأثير ضوء الماوس العام -->
+<div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+
+<!-- تأثيرات الخلفية -->
+<div id="bg-dynamic-effects" aria-hidden="true">
+  <span class="particle p1"></span><span class="particle p2"></span><span class="particle p3"></span>
+  <span class="particle p4"></span><span class="particle p5"></span><span class="particle p6"></span>
+</div>
+
+<!-- شاشة الدخول (اسم فقط) -->
+<section id="login-screen" class="login-screen">
+  <form id="login-form" class="login-card" autocomplete="off">
+    <h1 class="brand">SHAHEEN</h1>
+    <p class="muted">من فضلك اكتب اسمك للدخول</p>
+    <label for="username">الاسم</label>
+    <input id="username" name="username" type="text" placeholder="اكتب اسمك" required>
+    <button type="submit" class="btn primary">دخول</button>
+  </form>
+</section>
+
+<!-- الهيدر -->
+<header class="app-header">
+  <div class="left">
+    <label class="switch" title="تبديل الوضع">
+      <input type="checkbox" id="theme-toggle"><span class="slider"></span>
+    </label>
+  </div>
+  <div class="center"><h1 class="brand">SHAHEEN</h1></div>
+  <div class="right"><div id="clock" class="clock">--:-- --</div></div>
+</header>
+
+<!-- المحتوى -->
+<main class="container">
+  <section class="welcome">
+    <h2 id="welcome-text"></h2>
+    <p class="muted">مرحبًا بك في منصتك التعليمية. اختر المادة لعرض أو إضافة ملفاتها.</p>
+  </section>
+
+  <section id="subjects" class="cards-grid"></section>
+
+  <section class="schedule">
+    <h3 class="section-title">الجدول الأسبوعي</h3>
+    <div id="schedule-grid" class="schedule-grid"></div>
+  </section>
+</main>
+
+<footer class="app-footer">From the work of <b>Eng&nbsp;Youssef&nbsp;Shaheen</b></footer>
+
+<div id="backdrop" class="backdrop" aria-hidden="true">
+  <div id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="sheet-head">
+      <div class="sheet-title" id="sheet-title">ملفات المادة</div>
+      <div style="display:flex; gap:8px; align-items:center">
+        <button id="add-file-link" class="btn">إضافة لينك</button>
+        <label class="btn" style="cursor:pointer">
+          اختر PDF
+          <input id="file-picker" type="file" accept="application/pdf" style="display:none">
+        </label>
+        <button id="sheet-close" class="btn">إغلاق</button>
+      </div>
+    </div>
+    <div class="sheet-body">
+      <div id="files-grid" class="files-grid"></div>
+    </div>
+  </div>
+</div>
+
+<div id="pdf-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="pdf-title">
+  <div class="modal-card">
+    <div class="modal-head">
+      <strong id="pdf-title">PDF</strong>
+      <button id="pdf-close" class="btn">إغلاق</button>
+    </div>
+    <div class="modal-body">
+      <iframe id="pdf-frame" src=""></iframe>
+    </div>
+  </div>
+</div>
+<script src="js.js"></script>
+
+</body>
+</html>
